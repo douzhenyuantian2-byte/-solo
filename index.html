@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>巡札</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>巡札</h1>
+
+  <!-- ========================= -->
+  <!-- ゲーム開始画面 -->
+  <!-- ========================= -->
+
+  <section id="setup" class="panel">
+
+    <h2>ゲーム開始</h2>
+
+    <div class="setup-info">
+      初期チップ：
+      <strong>1000</strong>
+    </div>
+
+    <div class="setup-info">
+      あなたの所持チップ：
+      <strong id="setupChips">1000</strong>
+    </div>
+
+    <label>
+      第1ラウンドの賭けチップ
+      <input
+        id="betInput"
+        type="number"
+        min="1"
+        value="100"
+      >
+    </label>
+
+    <label>
+      ジョーカー倍率
+      <select id="jokerMultiplier">
+        <option value="2">×2</option>
+        <option value="3">×3</option>
+        <option value="5">×5</option>
+        <option value="10">×10</option>
+      </select>
+    </label>
+
+    <button id="startButton">
+      ゲーム開始
+    </button>
+
+  </section>
+
+
+  <!-- ========================= -->
+  <!-- ゲーム画面 -->
+  <!-- ========================= -->
+
+  <section id="game" class="hidden">
+
+    <!-- 上部情報 -->
+
+    <div class="top-bar">
+
+      <div>
+        第
+        <strong id="roundNumber">1</strong>
+        ラウンド
+      </div>
+
+      <div>
+        ジョーカー倍率：
+        ×<strong id="multiplierDisplay">2</strong>
+      </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- CPU 2 -->
+    <!-- ========================= -->
+
+    <div id="player2" class="player-area">
+
+      <div class="player-name">
+        CPU 2
+      </div>
+
+      <!-- ★ 所持チップ・賭けチップ -->
+
+      <div class="player-info">
+
+        <span>
+          💰
+          <strong class="player-chips">1000</strong>
+        </span>
+
+        <span>
+          🎲
+          <strong class="player-bet">0</strong>
+        </span>
+
+      </div>
+
+      <div class="hand"></div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- 中央 -->
+    <!-- ========================= -->
+
+    <div class="middle-area">
+
+      <!-- CPU 1 -->
+
+      <div
+        id="player1"
+        class="side-player player-area"
+      >
+
+        <div class="player-name">
+          CPU 1
+        </div>
+
+        <div class="player-info">
+
+          <span>
+            💰
+            <strong class="player-chips">1000</strong>
+          </span>
+
+          <span>
+            🎲
+            <strong class="player-bet">0</strong>
+          </span>
+
+        </div>
+
+        <div class="hand"></div>
+
+      </div>
+
+
+      <!-- 中央 -->
+
+      <div class="center-area">
+
+        <div class="turn-box">
+          現在の番：
+          <strong id="turnPlayer">あなた</strong>
+        </div>
+
+        <div
+          id="message"
+          class="message"
+        >
+          あなたの番です。
+        </div>
+
+      </div>
+
+
+      <!-- CPU 3 -->
+
+      <div
+        id="player3"
+        class="side-player player-area"
+      >
+
+        <div class="player-name">
+          CPU 3
+        </div>
+
+        <div class="player-info">
+
+          <span>
+            💰
+            <strong class="player-chips">1000</strong>
+          </span>
+
+          <span>
+            🎲
+            <strong class="player-bet">0</strong>
+          </span>
+
+        </div>
+
+        <div class="hand"></div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- あなた -->
+    <!-- ========================= -->
+
+    <div
+      id="player0"
+      class="player-area my-player"
+    >
+
+      <div class="player-name">
+        あなた
+      </div>
+
+      <div class="player-info">
+
+        <span>
+          💰
+          <strong class="player-chips">1000</strong>
+        </span>
+
+        <span>
+          🎲
+          <strong class="player-bet">0</strong>
+        </span>
+
+      </div>
+
+      <div class="hand"></div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- 操作 -->
+    <!-- ========================= -->
+
+    <div class="controls">
+
+      <button
+        id="passButton"
+        disabled
+      >
+        このカードを渡す
+      </button>
+
+      <button
+        id="winButton"
+        disabled
+      >
+        あがる
+      </button>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- 次ラウンド -->
+    <!-- ========================= -->
+
+    <div
+      id="result"
+      class="next-round-area hidden"
+    >
+
+      <div class="next-round-setting">
+
+        <div>
+          次のラウンドの賭けチップ
+        </div>
+
+        <div>
+          所持チップ：
+          <strong id="nextRoundChips">1000</strong>
+        </div>
+
+        <input
+          id="nextBetInput"
+          type="number"
+          min="1"
+          value="100"
+        >
+
+      </div>
+
+      <button id="restartButton">
+        次のラウンド
+      </button>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- チップ演出 -->
+<!-- ========================= -->
+
+<div
+  id="chipAnimationLayer"
+  class="chip-animation-layer"
+></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
